@@ -1,0 +1,46 @@
+// Firestore Security Rules for SafeWalk
+// Copy these rules to Firebase Console > Firestore Database > Rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Users can only access their own user document
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // Emergency contacts - users can only access their own contacts
+      match /emergency_contacts/{contactId} {
+        allow read, write, create, delete: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+    
+    // SOS logs - users can only create and read their own SOS logs
+    match /sos_logs/{logId} {
+      allow create: if request.auth != null 
+        && request.auth.uid == request.resource.data.userId;
+      
+      allow read: if request.auth != null 
+        && request.auth.uid == resource.data.userId;
+    }
+    
+    // Safety tips - everyone can read, only admins can write
+    match /tips/{tipId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin();
+    }
+    
+    // Validation functions
+    function validateUserData(data) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt']) &&
+             data.uid is string &&
+             data.email is string &&
+             data.createdAt is timestamp;
+    }
+    
+    function isAdmin() {
+      // For now, return false - you can add admin email checks later
+      return false;
+    }
+  }
+}

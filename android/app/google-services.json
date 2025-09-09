@@ -1,0 +1,43 @@
+{
+  "project_info": {
+    "project_number": "200338474392",
+    "project_id": "safewalk-1c21a",
+    "storage_bucket": "safewalk-1c21a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:200338474392:android:b0fd5694f4441cbf3597ed",
+        "android_client_info": {
+          "package_name": "com.example.safewalk"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "219008456981-39muaup4oj807kmntkd70j292a719m4e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.safewalk",
+            "certificate_hash": "842a211ff0147d504bf432b9e22263032ff0275a"
+          }
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEHltK7qkbqYeRur3sNfxJrBAqDPEljTs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "200338474392-unf5v2e66o2e2rb017h1a5hakcs9g8te.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
